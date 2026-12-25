@@ -55,7 +55,7 @@ export default function (pi: ExtensionAPI) {
       async execute(_id, raw, signal, _onUpdate, ctx) {
         const options: Record<string, unknown> = { ...raw };
         for (const key of ['input', 'output', 'outputDir', 'file', 'fixtures', 'report']) {
-          if (typeof options[key] === 'string') options[key] = filePath(options[key] as string, ctx.cwd);
+          if (typeof options[key] === 'string') options[key] = filePath(options[key] as string, ctx.cwd, version[1] !== '1' || Number(version[2]) >= 11);
         }
         let result: Record<string, unknown>;
         try {

@@ -6,8 +6,9 @@ import { ACTIONS, BOOK_FIELDS, SourceError, decodeXbs, encodeXbs, httpUrl, isObj
 import { buildRequest, fetchPage, parsePage } from './runtime.mjs';
 import { buildLegadoSource, coreProjection, legadoEntries, legadoToXiangse, validateLegadoSource, xiangseToLegado } from './legado.mjs';
 
-export function filePath(path, cwd = process.cwd()) {
-  return resolve(cwd, path.replace(/^@/, '').replace(/^~(?=\/)/, process.env.HOME || '~'));
+export function filePath(path, cwd = process.cwd(), preserveAtPrefix = false) {
+  const normalized = preserveAtPrefix ? path : path.replace(/^@/, '');
+  return resolve(cwd, normalized.replace(/^~(?=\/)/, process.env.HOME || '~'));
 }
 async function rejectExistingSymlinks(path) {
   const absolute = resolve(path), root = parse(absolute).root;
